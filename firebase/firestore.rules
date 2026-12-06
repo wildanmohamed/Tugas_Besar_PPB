@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Profil pengguna: users/{uid}
+    match /users/{uid} {
+      // Pengguna membaca profilnya sendiri; admin boleh membaca semua.
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+
+      // Saat mendaftar, peran HARUS 'user' (tidak bisa mendaftar sebagai admin).
+      allow create: if signedIn() && request.auth.uid == uid
+                    && request.resource.data.role == 'user';
+
+      // Pengguna boleh mengubah profilnya sendiri TAPI tidak boleh mengubah peran.
+      // Admin boleh mengubah profil siapa pun (termasuk peran).
+      allow update: if signedIn() && (
+                      (request.auth.uid == uid
+                        && request.resource.data.role == resource.data.role)
+                      || isAdmin());
+
+      allow delete: if isAdmin();
+    }
+
+    // Berita buatan admin: news/{id}
+    match /news/{id} {
+      allow read: if true;          // semua orang boleh membaca
+      allow write: if isAdmin();    // hanya admin yang boleh tambah/ubah/hapus
+    }
+  }
+}
