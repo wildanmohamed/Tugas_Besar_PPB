@@ -53,6 +53,7 @@ class NewsRepository extends ChangeNotifier {
               date: _relative(created),
               location: (data['location'] as String?) ?? 'Jawa Barat',
               image: (data['image'] as String?) ?? '',
+              videoId: (data['videoId'] as String?) ?? '',
             ),
           );
         }).toList();
@@ -79,15 +80,18 @@ class NewsRepository extends ChangeNotifier {
     required String location,
     required String summary,
     required String image,
+    required String video,
     required String authorUid,
   }) {
+    final vid = youtubeId(video);
     return FirebaseFirestore.instance.collection('news').add({
       'id': DateTime.now().millisecondsSinceEpoch,
       'title': title,
       'category': category,
       'location': location,
       'summary': summary,
-      'image': image,
+      'image': image.isEmpty && vid.isNotEmpty ? youtubeThumbnail(vid) : image,
+      'videoId': vid,
       'author': authorUid,
       'createdAt': FieldValue.serverTimestamp(),
     });
@@ -100,13 +104,16 @@ class NewsRepository extends ChangeNotifier {
     required String location,
     required String summary,
     required String image,
+    required String video,
   }) {
+    final vid = youtubeId(video);
     return FirebaseFirestore.instance.collection('news').doc(docId).update({
       'title': title,
       'category': category,
       'location': location,
       'summary': summary,
-      'image': image,
+      'image': image.isEmpty && vid.isNotEmpty ? youtubeThumbnail(vid) : image,
+      'videoId': vid,
     });
   }
 

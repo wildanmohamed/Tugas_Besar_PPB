@@ -143,6 +143,11 @@ class _NewsAdminTab extends StatelessWidget {
     final location = TextEditingController(text: existing?.item.location ?? 'Jawa Barat');
     final summary = TextEditingController(text: existing?.item.summary ?? '');
     final image = TextEditingController(text: existing?.item.image ?? '');
+    final video = TextEditingController(
+      text: (existing?.item.videoId ?? '').isEmpty
+          ? ''
+          : 'https://youtu.be/${existing!.item.videoId}',
+    );
     final formKey = GlobalKey<FormState>();
     var category = NewsRepository.categories.contains(existing?.item.category)
         ? existing!.item.category
@@ -200,6 +205,14 @@ class _NewsAdminTab extends StatelessWidget {
                         hintText: 'https://...',
                       ),
                     ),
+                    const SizedBox(height: 8),
+                    TextFormField(
+                      controller: video,
+                      decoration: const InputDecoration(
+                        labelText: 'Link video YouTube (opsional)',
+                        hintText: 'https://www.youtube.com/watch?v=...',
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -225,6 +238,7 @@ class _NewsAdminTab extends StatelessWidget {
                             location: location.text.trim(),
                             summary: summary.text.trim(),
                             image: image.text.trim(),
+                            video: video.text.trim(),
                             authorUid: AuthService.instance.user?.uid ?? '',
                           );
                         } else {
@@ -235,6 +249,7 @@ class _NewsAdminTab extends StatelessWidget {
                             location: location.text.trim(),
                             summary: summary.text.trim(),
                             image: image.text.trim(),
+                            video: video.text.trim(),
                           );
                         }
                         if (dialogContext.mounted) Navigator.pop(dialogContext);
@@ -264,6 +279,7 @@ class _NewsAdminTab extends StatelessWidget {
     location.dispose();
     summary.dispose();
     image.dispose();
+    video.dispose();
   }
 }
 

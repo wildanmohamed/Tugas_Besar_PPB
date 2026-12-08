@@ -39,3 +39,6 @@ Future<void> openMapPin(BuildContext context, Market market) {
     'https://www.google.com/maps/search/?api=1&query=${market.lat},${market.lng}',
   );
 }
+
+/// Membuka tautan apa pun di aplikasi/browser bawaan perangkat.
+Future<void> openExternal(BuildContext context, String url) => _open(context, url);

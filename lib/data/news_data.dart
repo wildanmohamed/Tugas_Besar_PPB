@@ -12,6 +12,12 @@ class NewsItem {
   final String location;
   final String image;
 
+  /// ID video YouTube (kosong = berita biasa tanpa video).
+  final String videoId;
+
+  /// Nama kanal sumber video, mis. "Kompas TV".
+  final String videoSource;
+
   const NewsItem({
     required this.id,
     required this.title,
@@ -20,10 +26,97 @@ class NewsItem {
     required this.date,
     required this.location,
     required this.image,
+    this.videoId = '',
+    this.videoSource = '',
   });
+
+  bool get isVideo => videoId.isNotEmpty;
 }
 
+/// Mengambil ID video YouTube dari tautan (watch?v=, youtu.be, embed, shorts)
+/// atau dari ID polos 11 karakter. Mengembalikan '' bila tidak dikenali.
+String youtubeId(String input) {
+  final text = input.trim();
+  if (text.isEmpty) return '';
+  final patterns = [
+    RegExp(r'[?&]v=([A-Za-z0-9_-]{11})'),
+    RegExp(r'youtu\.be/([A-Za-z0-9_-]{11})'),
+    RegExp(r'/(?:embed|shorts|live)/([A-Za-z0-9_-]{11})'),
+  ];
+  for (final p in patterns) {
+    final m = p.firstMatch(text);
+    if (m != null) return m.group(1)!;
+  }
+  return RegExp(r'^[A-Za-z0-9_-]{11}$').hasMatch(text) ? text : '';
+}
+
+String youtubeThumbnail(String id) => 'https://img.youtube.com/vi/$id/hqdefault.jpg';
+
 const newsItems = <NewsItem>[
+  // ---------------------------------------------------------------- VIDEO
+  // Video berita dari kanal YouTube media (embed resmi YouTube). Ringkasan
+  // ditulis ulang; hak cipta video milik masing-masing pemilik kanal.
+  NewsItem(
+    id: 101,
+    title: 'Kebakaran Besar Hanguskan Ratusan Kios di Pasar Lemahabang, Cirebon',
+    category: 'Aktivitas Pasar',
+    summary:
+        'Kebakaran hebat melanda Pasar Lemahabang di Kabupaten Cirebon, Jawa Barat, dan menghanguskan ratusan kios serta los pedagang. Dalam laporan Kompas TV disebutkan sedikitnya 258 kios terdampak. Tonton videonya untuk melihat situasi di lokasi.',
+    date: 'Video • Kompas TV',
+    location: 'Kabupaten Cirebon',
+    image: 'https://img.youtube.com/vi/WkLwRX78Pn8/hqdefault.jpg',
+    videoId: 'WkLwRX78Pn8',
+    videoSource: 'Kompas TV',
+  ),
+  NewsItem(
+    id: 102,
+    title: 'Pura-pura Jadi Pembeli, Pria Terekam CCTV Curi Ponsel di Pasar Wates',
+    category: 'Aktivitas Pasar',
+    summary:
+        'Kamera CCTV merekam seorang pria yang berpura-pura menjadi pembeli di sebuah toko busana Pasar Wates, Kulonprogo, lalu mengambil ponsel di toko tersebut. Tonton videonya untuk melihat rekaman kejadian.',
+    date: 'Video • Kompas TV',
+    location: 'Kulonprogo, DI Yogyakarta',
+    image: 'https://img.youtube.com/vi/Y0WojKQXrW0/hqdefault.jpg',
+    videoId: 'Y0WojKQXrW0',
+    videoSource: 'Kompas TV',
+  ),
+  NewsItem(
+    id: 103,
+    title: 'Harga Tepung Melonjak di Bandung, Pedagang Batagor Pangkas Porsi',
+    category: 'Harga Pangan',
+    summary:
+        'Harga tepung terigu dan tepung tapioka di Kota Bandung melonjak dan kian memberatkan pelaku UMKM. Salah satu dampaknya, pedagang batagor terpaksa memangkas porsi jualannya. Simak laporan videonya.',
+    date: 'Video • Kompas TV',
+    location: 'Kota Bandung',
+    image: 'https://img.youtube.com/vi/Z8yEVJrBFoU/hqdefault.jpg',
+    videoId: 'Z8yEVJrBFoU',
+    videoSource: 'Kompas TV',
+  ),
+  NewsItem(
+    id: 104,
+    title: 'Relokasi Pedagang Pasar Rengasdengklok Berlangsung Ricuh',
+    category: 'Kebijakan',
+    summary:
+        'Relokasi ratusan pedagang Pasar Rengasdengklok di Kabupaten Karawang berlangsung ricuh. Pedagang menolak pindah karena harga kios di pasar baru dinilai mahal dan meminta tambahan fasilitas, sementara Pemda Karawang berencana membahas keluhan tersebut. Video ini merupakan arsip pemberitaan beberapa tahun lalu.',
+    date: 'Video arsip • Kompas TV',
+    location: 'Kabupaten Karawang',
+    image: 'https://img.youtube.com/vi/hgVKN2w3cKM/hqdefault.jpg',
+    videoId: 'hgVKN2w3cKM',
+    videoSource: 'Kompas TV',
+  ),
+  NewsItem(
+    id: 105,
+    title: 'Menengok Tempat Relokasi Pasar Banjaran yang Ramai dan Nyaman',
+    category: 'Infrastruktur',
+    summary:
+        'Relokasi pedagang Pasar Banjaran di Kabupaten Bandung masih diwarnai pro dan kontra, tetapi terus berjalan. Video ini menengok tempat relokasi yang tampak ramai dan nyaman. Video merupakan arsip pemberitaan beberapa tahun lalu.',
+    date: 'Video arsip • KOMPAS.com',
+    location: 'Kabupaten Bandung',
+    image: 'https://img.youtube.com/vi/IGauXUsa-JQ/hqdefault.jpg',
+    videoId: 'IGauXUsa-JQ',
+    videoSource: 'KOMPAS.com',
+  ),
+  // ---------------------------------------------------------------- BERITA
   NewsItem(
     id: 1,
     title: 'Revitalisasi Pasar Cihapit Tingkatkan Kenyamanan Pengunjung',

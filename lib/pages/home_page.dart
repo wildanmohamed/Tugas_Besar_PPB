@@ -45,6 +45,7 @@ class _HomePageState extends State<HomePage> {
 
   final categories = const [
     'Semua',
+    'Video',
     'Harga Pangan',
     'Infrastruktur',
     'Aktivitas Pasar',
@@ -63,7 +64,8 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     final filtered = NewsRepository.instance.all.where((item) {
       final matchesCategory =
-          category == 'Semua' || item.category == category;
+          category == 'Semua' ||
+              (category == 'Video' ? item.isVideo : item.category == category);
       final query = searchController.text.toLowerCase();
       final matchesSearch =
           '${item.title} ${item.summary} ${item.location}'

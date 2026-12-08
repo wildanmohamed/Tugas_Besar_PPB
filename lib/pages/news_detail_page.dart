@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/news_data.dart';
 import '../theme/colors.dart';
 import '../widgets/app_images.dart';
+import '../widgets/news_video.dart';
 
 class NewsDetailPage extends StatelessWidget {
   final NewsItem item;
@@ -33,7 +34,10 @@ class NewsDetailPage extends StatelessWidget {
       ),
       body: ListView(
         children: [
-          NewsImage(item.image, width: double.infinity, height: 235),
+          if (item.isVideo)
+            NewsVideo(videoId: item.videoId, source: item.videoSource)
+          else
+            NewsImage(item.image, width: double.infinity, height: 235),
           Padding(
             padding: const EdgeInsets.all(22),
             child: Column(
