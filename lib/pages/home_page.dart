@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'kelola_data_page.dart';
+
 import '../data/market_data.dart';
 import 'market_detail_page.dart';
 import '../services/location_service.dart';
@@ -207,6 +209,16 @@ class _HomePageState extends State<HomePage> {
                   Icons.info_rounded,
                   'Tentang',
                   () => widget.onTab(3),
+                ),
+                _homeShortcut(
+                  context,
+                  Icons.table_chart_rounded,
+                  'Kelola\nData',
+                  () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => KelolaDataPage(onGoTab: widget.onTab),
+                    ),
+                  ),
                 ),
               ],
             ),

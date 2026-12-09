@@ -68,3 +68,7 @@
 	</array>
 </dict>
 </plist>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>Lokasi dipakai untuk menampilkan jarak ke pasar terdekat.</string>
+  <key>LSApplicationQueriesSchemes</key>
+  <array><string>https</string></array>

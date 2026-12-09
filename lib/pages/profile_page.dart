@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'admin_page.dart';
+import 'kelola_data_page.dart';
 import '../services/auth_service.dart';
 import '../theme/colors.dart';
 import '../utils/dialogs.dart';
@@ -12,6 +13,7 @@ class ProfilePage extends StatelessWidget {
   final ValueChanged<bool> onDarkModeChanged;
   final void Function(String, String) onProfileChanged;
   final VoidCallback onLogout;
+  final ValueChanged<int> onTab;
 
   const ProfilePage({
     super.key,
@@ -21,6 +23,7 @@ class ProfilePage extends StatelessWidget {
     required this.onDarkModeChanged,
     required this.onProfileChanged,
     required this.onLogout,
+    required this.onTab,
   });
 
   @override
@@ -125,6 +128,22 @@ class ProfilePage extends StatelessWidget {
               ),
             ],
           ),
+        settingsCard(
+          context,
+          'Tugas Kelompok',
+          [
+            settingTile(
+              Icons.table_chart_outlined,
+              'Kelola Data Produk',
+              'Form data, ikon CRUD, dan tabel data produk pasar',
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => KelolaDataPage(onGoTab: onTab),
+                ),
+              ),
+            ),
+          ],
+        ),
         settingsCard(
           context,
           'Pengaturan',

@@ -13,7 +13,6 @@ service cloud.firestore {
 
     // Profil pengguna: users/{uid}
     match /users/{uid} {
-      // Pengguna membaca profilnya sendiri; admin boleh membaca semua.
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
 
       // Saat mendaftar, peran HARUS 'user' (tidak bisa mendaftar sebagai admin).
@@ -21,7 +20,6 @@ service cloud.firestore {
                     && request.resource.data.role == 'user';
 
       // Pengguna boleh mengubah profilnya sendiri TAPI tidak boleh mengubah peran.
-      // Admin boleh mengubah profil siapa pun (termasuk peran).
       allow update: if signedIn() && (
                       (request.auth.uid == uid
                         && request.resource.data.role == resource.data.role)
@@ -32,8 +30,20 @@ service cloud.firestore {
 
     // Berita buatan admin: news/{id}
     match /news/{id} {
-      allow read: if true;          // semua orang boleh membaca
-      allow write: if isAdmin();    // hanya admin yang boleh tambah/ubah/hapus
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Data produk (tugas CRUD): produk/{id}
+    // Semua pengguna yang login boleh melihat; hanya pemilik data atau admin
+    // yang boleh mengubah/menghapus.
+    match /produk/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if signedIn()
+                    && request.resource.data.ownerUid == resource.data.ownerUid
+                    && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow delete: if signedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
     }
   }
 }

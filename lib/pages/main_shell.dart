@@ -51,6 +51,7 @@ class MainShell extends StatelessWidget {
         onDarkModeChanged: onDarkModeChanged,
         onProfileChanged: onProfileChanged,
         onLogout: onLogout,
+        onTab: onTabChanged,
       ),
     ];
 
