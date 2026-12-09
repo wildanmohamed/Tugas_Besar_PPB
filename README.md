@@ -1,4 +1,4 @@
-# PasarJabar – PasarPedia UI v13 (GPS + harga live + akun Firebase)
+# PasarJabar
 
 Fitur baru:
 - Deteksi lokasi pengguna (GPS) + izin lokasi + pembaruan otomatis saat bergerak.
