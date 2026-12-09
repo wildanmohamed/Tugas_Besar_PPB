@@ -16,7 +16,7 @@ Fitur baru:
   Ganti userAgentPackageName di lib/widgets/market_map.dart sesuai package aplikasi Anda.
 
 ---
-# Harga live (v8)
+# Harga live
 
 - Sumber: Panel Harga Pangan, Badan Pangan Nasional (Bapanas), rata-rata Jawa Barat.
 - Diambil saat aplikasi dibuka / halaman pasar dibuka, lalu disegarkan tiap 15 menit.
@@ -34,7 +34,7 @@ Fitur baru:
 4. Di browser (Chrome) biasanya diblokir CORS. Uji di emulator/HP Android.
 
 ---
-# Akun pengguna & admin dengan Firebase (v9)
+# Akun pengguna & admin dengan Firebase
 
 Fitur: daftar, masuk, lupa kata sandi, profil tersimpan di Firestore, dan Panel Admin
 (kelola berita + kelola peran pengguna)
@@ -43,7 +43,7 @@ Keamanan: peran dijaga oleh Firestore Rules (bukan oleh tampilan aplikasi). Pend
 selalu berperan "user". Admin baru hanya bisa dibuat oleh admin lewat Panel Admin > Pengguna.
 
 ---
-# Struktur kode (v11): satu file per halaman
+# Struktur kode
 
 lib/
   main.dart                      -> hanya main() + PasarJabarApp (tema, gerbang login, state tab)
@@ -71,7 +71,7 @@ lib/
   utils/dialogs.dart             -> showMessage(), showInfo()
 
 ---
-# Berita video (v12)
+# Berita video
 
 - 5 video berita pasar dari YouTube (Kompas TV dan KOMPAS.com) di bagian paling atas beranda.
   Ada filter "Video" di beranda. Ketuk berita untuk memutar video di dalam aplikasi.
